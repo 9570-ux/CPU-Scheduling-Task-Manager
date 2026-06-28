@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>CPU Scheduling Task Manager</title>
+
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <div class="wrapper">
+
+        <h1>CPU Scheduling Task Manager</h1>
+
+        <p class="subtitle">
+            FCFS • SJF • Priority Scheduling Simulator
+        </p>
+
+        <div class="container">
+
+            <!-- Add Process -->
+
+            <div class="card">
+
+                <h2>Add Process</h2>
+
+                <input
+                    type="number"
+                    id="arrival"
+                    placeholder="Arrival Time">
+
+                <input
+                    type="number"
+                    id="burst"
+                    placeholder="Burst Time">
+
+                <input
+                    type="number"
+                    id="priority"
+                    placeholder="Priority">
+
+                <button onclick="addProcess()">
+                    Add Process
+                </button>
+
+            </div>
+
+            <!-- Controls -->
+
+            <div class="card">
+
+                <h2>Scheduler</h2>
+
+                <select id="algo">
+
+                    <option value="fcfs">
+                        First Come First Serve (FCFS)
+                    </option>
+
+                    <option value="sjf">
+                        Shortest Job First (SJF)
+                    </option>
+
+                    <option value="priority">
+                        Priority Scheduling
+                    </option>
+
+                </select>
+
+                <button onclick="run()">
+                    ▶ Run Scheduler
+                </button>
+
+                <button
+                    class="resetBtn"
+                    onclick="reset()">
+
+                    Reset
+
+                </button>
+
+            </div>
+
+        </div>
+
+        <!-- Process Table -->
+
+        <h2>Process List</h2>
+
+        <table>
+
+            <thead>
+
+                <tr>
+
+                    <th>PID</th>
+
+                    <th>Arrival</th>
+
+                    <th>Burst</th>
+
+                    <th>Priority</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="table">
+
+            </tbody>
+
+        </table>
+
+        <!-- Gantt -->
+
+        <h2>Gantt Chart</h2>
+
+        <div id="gantt">
+
+        </div>
+
+        <!-- Result -->
+
+        <h2>Scheduling Result</h2>
+
+        <table id="resultTable">
+
+            <thead>
+
+                <tr>
+
+                    <th>PID</th>
+
+                    <th>AT</th>
+
+                    <th>BT</th>
+
+                    <th>ST</th>
+
+                    <th>CT</th>
+
+                    <th>TAT</th>
+
+                    <th>WT</th>
+
+                </tr>
+
+            </thead>
+
+            <tbody id="resultBody">
+
+            </tbody>
+
+        </table>
+
+        <div id="result">
+
+        </div>
+     <h2>Performance Charts</h2>
+
+<div class="charts">
+
+    <div class="chart-container">
+
+        <h3>Waiting Time Analysis</h3>
+
+        <canvas id="wtChart"></canvas>
+
+    </div>
+
+    <div class="chart-container">
+
+        <h3>Turnaround Time Analysis</h3>
+
+        <canvas id="tatChart"></canvas>
+
+    </div>
+
+</div>
+
+    </div>
+
+   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
